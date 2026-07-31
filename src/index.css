@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@theme {
+  --color-yap-ink: #141416;
+  --color-yap-cream: #fff9ee;
+  --color-yap-cyan: #74e8e2;
+  --color-yap-lime: #d8ff55;
+  --color-yap-purple: #8b5cf6;
+  --color-yap-lavender: #d1bdff;
+  --color-yap-pink: #ffb8d1;
+  --font-sans: "Inter Variable", Inter, Arial, sans-serif;
+  --font-mono: "Roboto Mono Variable", "Roboto Mono", monospace;
+}
