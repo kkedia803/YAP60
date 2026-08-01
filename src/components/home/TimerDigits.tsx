@@ -26,8 +26,8 @@ export function TimerDigits({
           className={cn(
             'flex items-center justify-center rounded-[4px] border-2 border-yap-ink bg-yap-cream leading-none font-extrabold tracking-[-0.09em] tabular-nums',
             compact
-              ? 'h-[58px] w-[36px] text-[44px] min-[1200px]:h-[68px] min-[1200px]:w-[43px] min-[1200px]:text-[52px]'
-              : 'h-[72px] w-[45px] text-[58px] min-[1200px]:h-[86px] min-[1200px]:w-[56px] min-[1200px]:text-[72px]',
+              ? 'h-[58px] w-[36px] text-[44px] xl:h-[68px] xl:w-[43px] xl:text-[52px]'
+              : 'h-[72px] w-[45px] text-[58px] xl:h-[86px] xl:w-[56px] xl:text-[72px]',
             accent && 'bg-yap-cyan',
           )}
           key={`${digit}-${index}`}

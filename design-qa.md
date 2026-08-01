@@ -1,56 +1,56 @@
-# Design QA
+# Completion Screen Design QA
 
-- Source visual truth: inline 1536 × 1024 home-screen reference attached in the user request
-- Implementation route: `/`
-- Intended viewport: 1536 × 1024 CSS px at 1×
-- Source pixels: 1536 × 1024
-- Implementation pixels: unavailable because no browser surface is connected
-- State: home screen, settings closed
+- Source visual truth: `/Users/kartikkedia/.codex/attachments/d7d1a3f3-ae99-4981-a2f0-77a21606c01d/pasted-text.txt`
+- Source format: SVG
+- Source pixels: 1200 × 760
+- Intended CSS viewport: 1200 × 760
+- Source density: 1×
+- Implementation route: `/flow/:categoryId/topics/:topicIndex/completion`
+- Implementation screenshot: unavailable
+- Implementation pixels: unavailable
+- State: completed 60-second session with a finalized local voice recording
 
 ## Full-view comparison evidence
 
-Blocked. The supplied reference image was inspected directly, but both the in-app browser and connected Chrome browser reported unavailable. A browser-rendered implementation screenshot could not be captured or placed beside the source for the required combined comparison.
-
-The implementation maps the visible structure directly: 42 px desktop edge, large editorial headline, cream canvas, cyan layered prompt card, lime hard-shadow CTA, and the three-step explanation below a full-width divider.
+Blocked. The supplied SVG and screenshot were available as the source target, but neither the in-app browser nor Chrome browser connection was available to capture the running implementation at 1200 × 760. A valid same-viewport visual comparison could not be produced.
 
 ## Focused-region comparison evidence
 
-Blocked for the same browser-availability reason. The source hero typography, split timer readouts, prompt card, CTA, settings control, and three-step row were inspected, but no valid implementation crops exist for visual comparison.
-
-## Findings
-
-- [P1] Browser-rendered visual comparison is unavailable.
-  - Location: complete home screen and responsive breakpoints.
-  - Evidence: the 1536 × 1024 source is visible; the implementation screenshot is unavailable.
-  - Impact: pixel-level fidelity, line wrapping, and responsive rendering cannot be certified from source inspection and compilation alone.
-  - Fix: connect a supported browser, capture `/` at 1536 × 1024 plus tablet and mobile widths, compare each capture with the reference, and correct visible drift.
+Blocked for the same reason. The intended focused regions were the left result/stat area, the right action panel, and the newly added recording playback control.
 
 ## Required fidelity surfaces
 
-- Fonts and typography: Inter Variable and Roboto Mono Variable reuse the application theme and reproduce the bold editorial/monospaced hierarchy; rendered comparison remains blocked.
-- Spacing and layout rhythm: the desktop hero, CTA, prompt card, divider, and step row are dimensioned from the reference; tablet and mobile collapse to responsive stacks.
-- Colors and visual tokens: the existing cream, ink, cyan, lime, purple, and pink theme tokens are used throughout.
-- Image quality and asset fidelity: settings, arrow, chat, status-dot, and waveform visuals use Lucide React icons; no placeholder images are present.
-- Copy and content: all home-screen copy matches the attached reference.
+- Fonts and typography: implemented with the existing Inter and Roboto Mono project families; browser-rendered comparison is blocked.
+- Spacing and layout rhythm: implemented from the 1200 × 760 SVG measurements; browser-rendered comparison is blocked.
+- Colors and visual tokens: cyan completion gradient, cream panels, lime CTA, purple accent, and black borders are implemented; rendered sampling is blocked.
+- Image and icon fidelity: the reference contains no raster imagery; controls use the existing Lucide icon system. Browser-rendered comparison is blocked.
+- Copy and content: completion headline, supporting copy, stat tiles, actions, momentum message, sound control, and recording playback are present.
 
-## Interaction verification
+## Findings
 
-- “Start yapping” routes to the existing `/flow` category screen.
-- Settings opens a visible panel containing the shared sound toggle.
-- Sound state continues to use the application-wide mute preference.
-- Home and category routes return HTTP 200 from the local Vite server.
-- Browser interaction testing and console inspection remain blocked because no browser surface is connected.
+- [P1] Visual verification unavailable
+  - Location: completion screen at 1200 × 760.
+  - Evidence: no connected browser was available for an implementation screenshot.
+  - Impact: layout fidelity, wrapping, and exact spacing cannot be certified against the supplied source.
+  - Fix: capture the completion route in a connected browser at 1200 × 760 and run the side-by-side comparison.
+
+## Primary interactions
+
+- Build-time implementation review confirms routes and handlers exist for New topic, Try again, recording playback/seek, sound toggle, and back navigation.
+- Browser interaction testing: blocked.
+- Browser console error check: blocked.
 
 ## Comparison history
 
-- Initial pass: blocked before visual comparison; no implementation screenshot could be captured.
-- No P0/P1/P2 visual-fix iteration was possible without browser-rendered evidence.
+- Initial pass: blocked before comparison because no browser implementation capture could be created.
 
 ## Implementation checklist
 
-- Connect a browser surface.
-- Capture desktop, tablet, and mobile home states.
-- Test settings, sound, and the primary CTA in-browser.
-- Run combined source/implementation comparisons and fix any P0/P1/P2 findings.
+- [x] Move recorded-audio playback out of the session screen.
+- [x] Finalize the MediaRecorder blob before leaving the session.
+- [x] Add a completion route and carry the recording into it.
+- [x] Implement the supplied completion layout and responsive fallback.
+- [x] Add functional recording playback and seek controls.
+- [ ] Capture and compare the rendered 1200 × 760 completion state.
 
 final result: blocked

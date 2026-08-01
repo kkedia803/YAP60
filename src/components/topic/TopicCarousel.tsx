@@ -65,7 +65,7 @@ export function TopicCarousel({
 
       <div
         ref={viewportRef}
-        className="flex snap-x snap-mandatory gap-5 overflow-x-auto overflow-y-hidden pt-2 pr-2 pb-3 pl-2 [scrollbar-color:#141416_#fff9ee] [scrollbar-width:thin] min-[900px]:gap-6"
+        className="flex snap-x snap-mandatory gap-5 overflow-x-auto overflow-y-hidden pt-2 pr-2 pb-3 pl-2 [scrollbar-color:#141416_#fff9ee] [scrollbar-width:thin] lg:gap-6"
       >
         {topics.map((topic, index) => (
           <div

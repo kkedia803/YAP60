@@ -8,20 +8,27 @@ type CategoryCardProps = {
 
 export function CategoryCard({ category }: CategoryCardProps) {
   return (
-    <Link
-      className={cn(
-        'flex h-[168px] w-full cursor-pointer flex-col justify-between rounded-[2px] border-2 border-yap-ink p-[16px_17px] text-left transition-[transform,box-shadow] duration-150 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[6px_6px_0_#141416] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-yap-purple active:translate-x-0 active:translate-y-0 active:shadow-none motion-reduce:transition-none',
-        category.colorClass,
-      )}
-      to={`/flow/${category.id}/topics`}
-      aria-label={`Browse ${category.label} topics`}
-    >
-      <span className="font-mono text-sm leading-none font-normal">
-        {category.number}
-      </span>
-      <span className="mb-[27px] max-w-[220px] text-[20px] leading-[0.95] font-bold uppercase">
-        {category.label}
-      </span>
-    </Link>
+    <div className="grid h-[190px] w-full md:h-[200px] lg:h-[210px]">
+      <div
+        className="col-start-1 row-start-1 h-full w-full rounded-[2px] bg-yap-ink"
+        aria-hidden="true"
+      />
+
+      <Link
+        className={cn(
+          'col-start-1 row-start-1 flex h-full w-full cursor-pointer flex-col justify-between rounded-[2px] border-2 border-yap-ink p-5 text-left transition-transform duration-150 ease-out hover:-translate-x-[7px] hover:-translate-y-[7px] focus-visible:-translate-x-[7px] focus-visible:-translate-y-[7px] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-yap-purple active:translate-x-0 active:translate-y-0 motion-reduce:transition-none lg:p-6',
+          category.colorClass,
+        )}
+        to={`/flow/${category.id}/topics`}
+        aria-label={`Browse ${category.label} topics`}
+      >
+        <span className="font-mono text-base leading-none font-normal lg:text-lg">
+          {category.number}
+        </span>
+        <span className="mb-6 max-w-[260px] text-[24px] leading-[0.95] font-bold uppercase lg:mb-7 lg:text-[28px]">
+          {category.label}
+        </span>
+      </Link>
+    </div>
   )
 }

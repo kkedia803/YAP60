@@ -1,8 +1,9 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import { SoundProvider } from '../context/SoundProvider'
+import { CompletionPage } from '../pages/CompletionPage'
 import { CoverPage } from '../pages/CoverPage'
 import { FlowHomePage } from '../pages/FlowHomePage'
-import { PrepPage } from '../pages/PrepPage'
+import { SessionPage } from '../pages/SessionPage'
 import { TopicRevealPage } from '../pages/TopicRevealPage'
 import { TopicSelectionPage } from '../pages/TopicSelectionPage'
 
@@ -22,8 +23,12 @@ export function App() {
             element={<TopicRevealPage />}
           />
           <Route
-            path="flow/:categoryId/topics/:topicIndex/prep"
-            element={<PrepPage />}
+            path="flow/:categoryId/topics/:topicIndex/session"
+            element={<SessionPage />}
+          />
+          <Route
+            path="flow/:categoryId/topics/:topicIndex/completion"
+            element={<CompletionPage />}
           />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
