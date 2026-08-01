@@ -1,4 +1,4 @@
-import { AudioWaveform, MessageCircleMore } from 'lucide-react'
+import { MessageCircleMore } from 'lucide-react'
 import { TimerDigits } from './TimerDigits'
 
 const steps = [

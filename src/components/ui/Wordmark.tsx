@@ -5,7 +5,7 @@ type WordmarkProps = {
   italic?: boolean
 }
 
-export function Wordmark({ className, italic = false }: WordmarkProps) {
+export function Wordmark({ className }: WordmarkProps) {
   return (
     <span
       className={cn(
