@@ -40,7 +40,7 @@ export function TopicRevealPage() {
 
   return (
     <ScreenFrame
-      className="flex flex-col overflow-x-hidden lg:h-svh lg:min-h-[760px] lg:overflow-hidden"
+      className="h-svh min-h-0 overflow-hidden lg:min-h-[760px]"
       style={{ backgroundColor: category.colorHex }}
       aria-labelledby="topic-reveal-title"
     >
@@ -52,30 +52,30 @@ export function TopicRevealPage() {
             italic
           />
         </div>
-        <SoundToggle transparent />
+        <SoundToggle compactOnMobile transparent />
       </header>
 
-      <section className="mt-[52px] flex flex-1 flex-col px-6 pb-10 lg:mt-[53px] lg:min-h-0 lg:px-[47px] lg:pb-[47px]">
-        <div className="flex h-11 w-full max-w-[359px] items-center rounded-[2px] bg-yap-ink font-mono text-[13px] leading-none text-yap-cyan uppercase sm:text-[15px]">
+      <section className="mt-[clamp(18px,4dvh,34px)] flex min-h-0 flex-1 flex-col px-6 pb-[clamp(14px,3dvh,26px)] [@media(max-width:639px)_and_(max-height:640px)]:mt-3 [@media(max-width:639px)_and_(max-height:640px)]:pb-3 lg:mt-[53px] lg:px-[47px] lg:pb-[47px]">
+        <div className="flex h-[clamp(36px,5.2dvh,44px)] w-full max-w-[359px] shrink-0 items-center rounded-[2px] bg-yap-ink font-mono text-[13px] leading-none text-yap-cyan uppercase sm:text-[15px] lg:h-11">
           <span className="min-w-0 flex-1 truncate px-[15px]">
             {topicBank.eyebrow}
           </span>
-          <span className="flex size-[46px] shrink-0 items-center justify-center bg-yap-purple" aria-hidden="true">
-            <Asterisk className="size-7" strokeWidth={1.75} />
+          <span className="flex aspect-square h-full shrink-0 items-center justify-center bg-yap-purple" aria-hidden="true">
+            <Asterisk className="size-6 lg:size-7" strokeWidth={1.75} />
           </span>
         </div>
 
         <h1
-          className="mt-[39px] max-w-[1120px] text-[clamp(50px,13vw,80px)] leading-[0.9] font-extrabold tracking-[-0.043em] lg:text-[80px] lg:leading-[72px]"
+          className="mt-[clamp(16px,2.8dvh,24px)] max-w-[1120px] text-[clamp(36px,10.8vw,50px)] leading-[0.9] font-extrabold tracking-[-0.043em] [@media(max-width:639px)_and_(max-height:640px)]:mt-3 [@media(max-width:639px)_and_(max-height:640px)]:text-[32px] [@media(max-width:639px)_and_(max-height:640px)]:leading-[0.9] lg:mt-[39px] lg:text-[80px] lg:leading-[72px]"
           id="topic-reveal-title"
         >
           {topic}
         </h1>
 
-        <div className="mt-16 grid gap-8 lg:mt-auto lg:grid-cols-[minmax(0,758px)_300px] lg:items-end lg:justify-between lg:gap-[36px]">
-          <div className="order-2 flex min-w-0 flex-col gap-7 lg:order-1">
+        <div className="mt-auto grid gap-[clamp(10px,2dvh,16px)] pt-[clamp(16px,3dvh,28px)] [@media(max-width:639px)_and_(max-height:640px)]:gap-2 [@media(max-width:639px)_and_(max-height:640px)]:pt-3 lg:grid-cols-[minmax(0,758px)_300px] lg:items-end lg:justify-between lg:gap-[36px] lg:pt-0">
+          <div className="order-2 flex min-w-0 flex-col gap-3 [@media(max-width:639px)_and_(max-height:640px)]:gap-2 lg:order-1 lg:gap-7">
             <button
-              className="flex h-[76px] w-full cursor-pointer items-center justify-between rounded-[2px] border-2 border-yap-ink bg-yap-lime px-5 text-left text-[29px] leading-none font-bold shadow-[5px_6px_0_#141416] transition-[transform,box-shadow,background-color] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-yap-cream hover:shadow-[8px_9px_0_#141416] focus-visible:outline-3 focus-visible:outline-offset-[6px] focus-visible:outline-yap-purple active:translate-x-[5px] active:translate-y-[6px] active:shadow-none motion-reduce:transition-none lg:h-[84px] lg:px-[21px] lg:text-[34px]"
+              className="flex h-[clamp(56px,8dvh,68px)] w-full cursor-pointer items-center justify-between rounded-[2px] border-2 border-yap-ink bg-yap-lime px-5 text-left text-[25px] leading-none font-bold shadow-[5px_6px_0_#141416] transition-[transform,box-shadow,background-color] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-yap-cream hover:shadow-[8px_9px_0_#141416] focus-visible:outline-3 focus-visible:outline-offset-[6px] focus-visible:outline-yap-purple active:translate-x-[5px] active:translate-y-[6px] active:shadow-none motion-reduce:transition-none [@media(max-width:639px)_and_(max-height:640px)]:h-[52px] [@media(max-width:639px)_and_(max-height:640px)]:text-[22px] lg:h-[84px] lg:px-[21px] lg:text-[34px]"
               type="button"
               onClick={beginSession}
             >
@@ -84,7 +84,7 @@ export function TopicRevealPage() {
             </button>
 
             <Link
-              className="flex h-[50px] w-full max-w-[359px] items-center rounded-[3px] border-2 border-yap-ink bg-transparent px-5 text-[17px] leading-none font-bold transition-colors hover:bg-yap-cream focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-yap-purple motion-reduce:transition-none"
+              className="flex h-11 w-full max-w-[359px] items-center rounded-[3px] border-2 border-yap-ink bg-transparent px-5 text-[15px] leading-none font-bold transition-colors hover:bg-yap-cream focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-yap-purple motion-reduce:transition-none [@media(max-width:639px)_and_(max-height:640px)]:h-10 lg:h-[50px] lg:text-[17px]"
               to={`/flow/${category.id}/topics/${nextTopicIndex}/reveal`}
               aria-label="Show another topic"
             >
@@ -92,7 +92,7 @@ export function TopicRevealPage() {
             </Link>
           </div>
 
-          <aside className="order-1 min-h-[180px] w-full border-2 border-yap-ink bg-yap-cream px-5 py-[21px] lg:order-2 lg:h-[204px] lg:min-h-0" aria-label="Prompt guidance">
+          <aside className="order-1 hidden h-[204px] w-full shrink-0 border-2 border-yap-ink bg-yap-cream px-5 py-[21px] lg:order-2 lg:block" aria-label="Prompt guidance">
             <p className="font-mono text-xs leading-none uppercase">
               Your prompt
             </p>

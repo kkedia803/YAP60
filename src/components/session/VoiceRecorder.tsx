@@ -404,13 +404,13 @@ export function VoiceRecorder({
 
   return (
     <section
-      className="w-full flex-3"
+      className="w-full min-w-0"
       aria-label="Voice recording"
     >
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="flex items-center gap-3 font-mono text-sm font-bold uppercase sm:text-base">
+      <div className="flex flex-wrap items-center justify-between gap-2 md:gap-4">
+        <p className="flex items-center gap-2 font-mono text-xs leading-4 font-bold uppercase sm:text-base md:gap-3">
           <span
-            className={`size-4 rounded-full ${
+            className={`size-3 shrink-0 rounded-full md:size-4 ${
               isActivelyRecording
                 ? 'animate-pulse bg-red-500 motion-reduce:animate-none'
                 : 'bg-yap-ink'
@@ -422,7 +422,7 @@ export function VoiceRecorder({
 
         {canRetry && phase !== 'complete' && (
           <button
-            className="flex h-11 cursor-pointer items-center gap-2 border-2 border-yap-ink bg-yap-cream px-4 text-base font-bold transition-colors hover:bg-yap-cyan focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-yap-purple motion-reduce:transition-none"
+            className="flex h-9 cursor-pointer items-center gap-2 border-2 border-yap-ink bg-yap-cream px-2 text-xs font-bold transition-colors hover:bg-yap-cyan focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-yap-purple motion-reduce:transition-none md:h-11 md:px-4 md:text-base"
             type="button"
             onClick={() => void prepareMicrophone()}
           >
@@ -437,7 +437,7 @@ export function VoiceRecorder({
       </div>
 
       <div
-        className="mt-5 flex h-24 items-center justify-center gap-1.5 overflow-hidden px-1 md:h-32 md:gap-2"
+        className="mt-3 flex h-[clamp(64px,12dvh,96px)] items-center justify-center gap-1 overflow-hidden px-1 md:mt-5 md:h-32 md:gap-2"
         aria-hidden="true"
       >
         {levels.map((level, index) => (
@@ -452,8 +452,8 @@ export function VoiceRecorder({
         ))}
       </div>
 
-      <div className="mt-4">
-        <p className="text-base font-medium">
+      <div className="mt-2 md:mt-4">
+        <p className="text-xs leading-4 font-medium md:text-base md:leading-normal">
           {errorMessage ??
             (phase === 'prep'
               ? 'Your recording starts automatically when the speaking minute begins.'

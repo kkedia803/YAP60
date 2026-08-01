@@ -38,14 +38,14 @@ export function TopicCarousel({
 
   return (
     <section aria-label={`${categoryName} topic slider`}>
-      <div className="mb-[10px] flex items-center justify-between gap-5">
+      <div className="mb-2 flex items-center justify-between gap-5 lg:mb-[10px]">
         <p className="font-mono text-xs leading-none uppercase" aria-live="polite">
           {String(activeIndex + 1).padStart(2, '0')} / {topics.length}
         </p>
 
         <div className="flex gap-2">
           <button
-            className="h-9 cursor-pointer rounded-[2px] border-2 border-yap-ink bg-yap-cream px-4 font-mono text-xs uppercase transition-colors hover:bg-yap-cyan focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-yap-purple disabled:cursor-not-allowed disabled:opacity-35 motion-reduce:transition-none"
+            className="h-9 cursor-pointer rounded-[2px] border-2 border-yap-ink bg-yap-cream px-4 font-mono text-xs uppercase transition-colors hover:bg-yap-cyan focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-yap-purple disabled:cursor-not-allowed disabled:opacity-35 motion-reduce:transition-none [@media(max-width:639px)_and_(max-height:640px)]:h-8"
             type="button"
             disabled={activeIndex === 0}
             onClick={() => goToTopic(activeIndex - 1)}
@@ -53,7 +53,7 @@ export function TopicCarousel({
             Previous
           </button>
           <button
-            className="h-9 cursor-pointer rounded-[2px] border-2 border-yap-ink bg-yap-cream px-4 font-mono text-xs uppercase transition-colors hover:bg-yap-lime focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-yap-purple disabled:cursor-not-allowed disabled:opacity-35 motion-reduce:transition-none"
+            className="h-9 cursor-pointer rounded-[2px] border-2 border-yap-ink bg-yap-cream px-4 font-mono text-xs uppercase transition-colors hover:bg-yap-lime focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-yap-purple disabled:cursor-not-allowed disabled:opacity-35 motion-reduce:transition-none [@media(max-width:639px)_and_(max-height:640px)]:h-8"
             type="button"
             disabled={activeIndex === topics.length - 1}
             onClick={() => goToTopic(activeIndex + 1)}
@@ -65,7 +65,7 @@ export function TopicCarousel({
 
       <div
         ref={viewportRef}
-        className="flex snap-x snap-mandatory gap-5 overflow-x-auto overflow-y-hidden pt-2 pr-2 pb-3 pl-2 [scrollbar-color:#141416_#fff9ee] [scrollbar-width:thin] lg:gap-6"
+        className="flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden p-2 [scrollbar-color:#141416_#fff9ee] [scrollbar-width:thin] lg:gap-6 lg:pt-2 lg:pr-2 lg:pb-3 lg:pl-2"
       >
         {topics.map((topic, index) => (
           <div
