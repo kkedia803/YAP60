@@ -11,3 +11,86 @@
   --font-sans: "Inter Variable", Inter, Arial, sans-serif;
   --font-mono: "Roboto Mono Variable", "Roboto Mono", monospace;
 }
+
+@media (min-width: 1200px) and (max-height: 1023px) {
+  .home-screen {
+    min-height: 0;
+    padding-top: clamp(16px, calc(3.8svh - 12.88px), 26px);
+    padding-bottom: clamp(16px, calc(3.8svh - 12.88px), 26px);
+  }
+
+  .home-hero {
+    margin-top: clamp(16px, calc(11svh - 67.6px), 45px);
+  }
+
+  .home-hero-copy {
+    padding-top: 0;
+  }
+
+  .home-kicker {
+    height: 38px;
+    font-size: 18px;
+  }
+
+  .home-headline {
+    margin-top: clamp(16px, calc(5.3svh - 24.28px), 30px);
+    font-size: clamp(52px, calc(10.6svh - 28.56px), 80px);
+    line-height: 0.96;
+  }
+
+  .home-description {
+    margin-top: clamp(14px, calc(3.8svh - 14.88px), 24px);
+    max-width: 560px;
+    font-size: clamp(17px, calc(2.3svh - 0.48px), 23px);
+    line-height: 1.32;
+  }
+
+  .home-cta {
+    margin-top: clamp(18px, calc(4.6svh - 16.96px), 30px);
+    height: clamp(72px, calc(10.6svh - 8.56px), 100px);
+    max-width: clamp(420px, calc(19svh + 275.6px), 470px);
+    font-size: clamp(32px, calc(4.6svh - 2.96px), 44px);
+  }
+
+  .home-prompt-shell {
+    min-height: clamp(460px, calc(58.6svh + 14.64px), 614px);
+    padding-right: 14px;
+    padding-bottom: 14px;
+  }
+
+  .home-prompt-layer {
+    top: 14px;
+    right: 0;
+    left: 14px;
+  }
+
+  .home-prompt-card {
+    min-height: clamp(446px, calc(56.3svh + 18.12px), 594px);
+    padding: clamp(20px, calc(5.3svh - 20.28px), 34px)
+      clamp(24px, calc(2.3svh + 6.52px), 30px);
+  }
+
+  .home-category-pill {
+    min-height: clamp(38px, calc(2.3svh + 20.52px), 44px);
+    font-size: clamp(18px, calc(1.5svh + 6.6px), 22px);
+  }
+
+  .home-prompt-title {
+    margin-top: clamp(18px, calc(4.2svh - 13.92px), 29px);
+    font-size: clamp(42px, calc(8.4svh - 21.84px), 64px);
+    line-height: 1;
+  }
+
+  .home-prompt-timers {
+    margin-top: clamp(20px, calc(8.4svh - 43.84px), 42px);
+  }
+
+  .home-waveform {
+    height: clamp(50px, calc(7.6svh - 7.76px), 70px);
+  }
+
+  .home-how-it-works {
+    margin-top: clamp(18px, calc(28.9svh - 201.64px), 94px);
+    padding-top: clamp(16px, calc(6.8svh - 35.68px), 34px);
+  }
+}

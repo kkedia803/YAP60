@@ -11,7 +11,7 @@ export function ScreenFrame({
   return (
     <main
       className={cn(
-        'min-h-svh min-w-[320px] border-2 border-yap-ink bg-yap-cream font-sans text-yap-ink',
+        'flex flex-col justify-between min-h-svh min-w-[320px] border-2 border-yap-ink bg-yap-cream font-sans text-yap-ink',
         className,
       )}
       {...props}

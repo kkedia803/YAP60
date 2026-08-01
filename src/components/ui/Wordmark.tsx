@@ -9,12 +9,12 @@ export function Wordmark({ className, italic = false }: WordmarkProps) {
   return (
     <span
       className={cn(
-        'inline-block leading-none font-extrabold tracking-normal',
-        italic && 'italic',
+        'inline-block leading-none  tracking-normal',
         className,
       )}
     >
-      YAP60
+      <span className='italic mr-1 font-black'>YAP</span>
+      <span className='font-medium'>60</span>
     </span>
   )
 }
