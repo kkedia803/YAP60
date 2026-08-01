@@ -9,12 +9,21 @@ export function Wordmark({ className }: WordmarkProps) {
   return (
     <span
       className={cn(
-        'inline-block leading-none  tracking-normal',
+        'inline-flex items-center gap-[0.3em] leading-none tracking-normal',
         className,
       )}
     >
-      <span className='italic mr-1 font-black'>YAP</span>
-      <span className='font-medium'>60</span>
+      <img
+        className="size-[max(1.4em,54px)] shrink-0 rounded-[2px] object-cover"
+        src="/icons/yap60.webp"
+        alt=""
+        aria-hidden="true"
+        draggable="false"
+      />
+      <span className="whitespace-nowrap">
+        <span className="mr-1 font-black italic">YAP</span>
+        <span className="font-medium">60</span>
+      </span>
     </span>
   )
 }

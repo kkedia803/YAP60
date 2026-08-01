@@ -103,13 +103,13 @@ export function SessionPage() {
       style={{ backgroundColor: category.colorHex }}
       aria-labelledby="session-title"
     >
-      <header className="flex items-start justify-between px-6 pt-5 md:px-[39px] md:pt-[21px]">
-        <div className="flex items-start gap-3">
+      <header className="flex items-center justify-between px-6 pt-5 md:px-[39px] md:pt-[21px]">
+        <div className="flex items-center gap-3">
           <BackButton
             fallbackTo={`/flow/${category.id}/topics/${topicIndex}/reveal`}
           />
           <Wordmark
-            className="mt-1 text-[30px] md:-ml-0.5 md:text-[34px]"
+            className="text-[30px] md:-ml-0.5 md:text-[34px]"
             italic
           />
         </div>

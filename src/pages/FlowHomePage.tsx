@@ -11,11 +11,11 @@ export function FlowHomePage() {
       className="h-svh min-h-0 overflow-hidden lg:min-h-[760px]"
       aria-labelledby="flow-home-title"
     >
-      <header className="flex items-start justify-between pt-[15px] pr-[19px] pl-[22px] lg:px-[39px] lg:pt-[21px]">
-        <div className="flex items-start gap-0 lg:gap-3">
+      <header className="flex items-center justify-between pt-[15px] pr-[19px] pl-[22px] lg:px-[39px] lg:pt-[21px]">
+        <div className="flex items-center gap-0 lg:gap-3">
           <BackButton className="hidden lg:flex" fallbackTo="/" />
           <Wordmark
-            className="mt-1 text-[25px] lg:-ml-0.5 lg:text-[34px]"
+            className="text-[25px] lg:-ml-0.5 lg:text-[34px]"
             italic
           />
         </div>

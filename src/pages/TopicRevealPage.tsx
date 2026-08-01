@@ -44,11 +44,11 @@ export function TopicRevealPage() {
       style={{ backgroundColor: category.colorHex }}
       aria-labelledby="topic-reveal-title"
     >
-      <header className="flex items-start justify-between px-6 pt-5 lg:px-[39px] lg:pt-[21px]">
-        <div className="flex items-start gap-3">
+      <header className="flex items-center justify-between px-6 pt-5 lg:px-[39px] lg:pt-[21px]">
+        <div className="flex items-center gap-3">
           <BackButton fallbackTo={`/flow/${category.id}/topics`} />
           <Wordmark
-            className="mt-1 text-[30px] lg:-ml-0.5 lg:text-[34px]"
+            className="text-[30px] lg:-ml-0.5 lg:text-[34px]"
             italic
           />
         </div>

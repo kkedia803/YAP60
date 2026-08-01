@@ -197,12 +197,12 @@ export function CompletionPage() {
       }}
       aria-labelledby="completion-title"
     >
-      <header className="flex items-start justify-between px-6 pt-5 lg:px-[38px] lg:pt-[22px]">
-        <div className="flex items-start gap-3">
+      <header className="flex items-center justify-between px-6 pt-5 lg:px-[38px] lg:pt-[22px]">
+        <div className="flex items-center gap-3">
           <BackButton fallbackTo={sessionPath} />
-          <Wordmark className="mt-1 text-[30px] lg:text-[34px]" italic />
+          <Wordmark className="text-[30px] lg:text-[34px]" italic />
         </div>
-        <SoundToggle transparent />
+        <SoundToggle compactOnMobile transparent />
       </header>
 
       <section className="mt-14 grid flex-1 gap-12 px-6 pb-10 lg:mt-[64px] lg:min-h-0 lg:grid-cols-[minmax(0,582px)_446px] lg:justify-between lg:gap-[76px] lg:px-[47px] lg:pb-[107px]">

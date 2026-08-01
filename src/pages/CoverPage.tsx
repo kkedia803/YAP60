@@ -15,7 +15,7 @@ export function CoverPage() {
       className="home-screen relative overflow-x-hidden bg-yap-cream px-5 pt-5 pb-10 md:px-8 md:pt-6 xl:h-svh xl:overflow-hidden xl:px-[42px] xl:pt-[26px] xl:pb-[34px]"
       aria-labelledby="home-title"
     >
-      <header className="flex items-start justify-between">
+      <header className="flex items-center justify-between">
         <Wordmark
           className="text-[38px] md:text-[48px] xl:text-[54px]"
           italic
