@@ -1,17 +1,21 @@
 import { useRef, useState } from 'react'
+import { useNavigate } from 'react-router'
 import { TopicCard } from './TopicCard'
 
 type TopicCarouselProps = {
   topics: string[]
+  categoryId: string
   categoryName: string
   accentColorClass: string
 }
 
 export function TopicCarousel({
   topics,
+  categoryId,
   categoryName,
   accentColorClass,
 }: TopicCarouselProps) {
+  const navigate = useNavigate()
   const viewportRef = useRef<HTMLDivElement>(null)
   const cardRefs = useRef<Array<HTMLElement | null>>([])
   const [activeIndex, setActiveIndex] = useState(0)
@@ -80,6 +84,7 @@ export function TopicCarousel({
               onChoose={() => {
                 setActiveIndex(index)
                 setSelectedIndex(index)
+                navigate(`/flow/${categoryId}/topics/${index}/reveal`)
               }}
             />
           </div>

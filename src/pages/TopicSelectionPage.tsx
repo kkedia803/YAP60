@@ -50,6 +50,7 @@ export function TopicSelectionPage() {
         <div className="mt-16 min-[900px]:mt-auto">
           <TopicCarousel
             topics={topicBank.topics}
+            categoryId={category.id}
             categoryName={topicBank.eyebrow}
             accentColorClass={category.colorClass}
           />
