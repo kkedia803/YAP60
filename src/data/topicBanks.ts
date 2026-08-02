@@ -6,6 +6,11 @@ export type TopicBank = {
   topics: string[]
 }
 
+export type TopicSelection = {
+  categoryId: string
+  topicIndex: number
+}
+
 export const topicBanks: Record<string, TopicBank> = {
   'everyday-life': {
     categoryId: 'everyday-life',
@@ -143,4 +148,16 @@ export const topicBanks: Record<string, TopicBank> = {
 
 export function getTopicBank(categoryId: string | undefined) {
   return categoryId ? topicBanks[categoryId] : undefined
+}
+
+export function getRandomTopicSelection(): TopicSelection {
+  const allTopics = Object.values(topicBanks).flatMap((topicBank) =>
+    topicBank.topics.map((_, topicIndex) => ({
+      categoryId: topicBank.categoryId,
+      topicIndex,
+    })),
+  )
+  const randomIndex = Math.floor(Math.random() * allTopics.length)
+
+  return allTopics[randomIndex]
 }

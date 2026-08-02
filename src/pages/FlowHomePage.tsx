@@ -1,11 +1,22 @@
+import { Shuffle } from 'lucide-react'
+import { useNavigate } from 'react-router'
 import { ScreenFrame } from '../components/layout/ScreenFrame'
 import { BackButton } from '../components/ui/BackButton'
 import { CategoryCard } from '../components/ui/CategoryCard'
 import { SoundToggle } from '../components/ui/SoundToggle'
 import { Wordmark } from '../components/ui/Wordmark'
 import { categories } from '../data/categories'
+import { getRandomTopicSelection } from '../data/topicBanks'
 
 export function FlowHomePage() {
+  const navigate = useNavigate()
+
+  const chooseRandomTopic = () => {
+    const { categoryId, topicIndex } = getRandomTopicSelection()
+
+    navigate(`/flow/${categoryId}/topics/${topicIndex}/reveal`)
+  }
+
   return (
     <ScreenFrame
       className="h-svh min-h-0 overflow-hidden lg:min-h-[760px]"
@@ -51,10 +62,23 @@ export function FlowHomePage() {
           </p>
         </div>
 
-        <div className="mt-auto grid grid-cols-1 gap-[clamp(10px,2.13dvh,18px)] sm:grid-cols-2 sm:gap-5 lg:grid-cols-4 lg:gap-[22px] lg:pr-[55px] lg:pl-[46px]">
-          {categories.map((category) => (
-            <CategoryCard key={category.id} category={category} />
-          ))}
+        <div className="mt-auto flex flex-col gap-[clamp(12px,2.6dvh,22px)] lg:px-[46px] lg:pr-[55px]">
+          <div className="flex justify-stretch lg:justify-end">
+            <button
+              className="flex h-12 w-full cursor-pointer items-center justify-between rounded-[2px] border-2 border-yap-ink bg-yap-ink px-4 text-left text-base leading-none font-bold text-yap-cream transition-colors hover:bg-yap-purple focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-yap-purple motion-reduce:transition-none sm:max-w-[320px] lg:h-[54px] lg:px-5 lg:text-[17px]"
+              type="button"
+              onClick={chooseRandomTopic}
+            >
+              <span>Choose random</span>
+              <Shuffle className="size-5 shrink-0" strokeWidth={1.8} aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 gap-[clamp(10px,2.13dvh,18px)] sm:grid-cols-2 sm:gap-5 lg:grid-cols-4 lg:gap-[22px]">
+            {categories.map((category) => (
+              <CategoryCard key={category.id} category={category} />
+            ))}
+          </div>
         </div>
       </section>
     </ScreenFrame>
