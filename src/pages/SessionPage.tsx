@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useState, type CSSProperties } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router'
 import { ScreenFrame } from '../components/layout/ScreenFrame'
 import { VoiceRecorder } from '../components/session/VoiceRecorder'
@@ -7,6 +7,8 @@ import { SoundToggle } from '../components/ui/SoundToggle'
 import { Wordmark } from '../components/ui/Wordmark'
 import { getCategory } from '../data/categories'
 import { getTopicBank } from '../data/topicBanks'
+import { playAudioCue, useLoopingSound } from '../hooks/useAudioCue'
+import { useSound } from '../hooks/useSound'
 import { useTimestampCountdown } from '../hooks/useTimestampCountdown'
 import type { VoiceRecording } from '../types/voiceRecording'
 
@@ -14,6 +16,12 @@ const PREP_DURATION_SECONDS = 15
 const SPEAKING_DURATION_SECONDS = 60
 const SESSION_DURATION_SECONDS =
   PREP_DURATION_SECONDS + SPEAKING_DURATION_SECONDS
+const CLOCK_WARNING_SECONDS = 5
+const FAAH_SOUND_SRC = '/sounds/fahhh_KcgAXfs.mp3'
+const COUNTDOWN_START_HUE = 142
+const COUNTDOWN_END_HUE = 2
+const COUNTDOWN_START_LIGHTNESS = 23
+const COUNTDOWN_END_LIGHTNESS = 42
 
 type SessionPhase = 'prep' | 'speaking' | 'complete'
 
@@ -25,9 +33,24 @@ function parseTopicIndex(value: string | undefined) {
   return Number(value)
 }
 
+function getSpeakingCountdownColor(secondsRemaining: number) {
+  const elapsedRatio =
+    (SPEAKING_DURATION_SECONDS - secondsRemaining) / SPEAKING_DURATION_SECONDS
+  const progress = Math.min(1, Math.max(0, elapsedRatio))
+  const hue =
+    COUNTDOWN_START_HUE -
+    (COUNTDOWN_START_HUE - COUNTDOWN_END_HUE) * progress
+  const lightness =
+    COUNTDOWN_START_LIGHTNESS +
+    (COUNTDOWN_END_LIGHTNESS - COUNTDOWN_START_LIGHTNESS) * progress
+
+  return `hsl(${hue} 92% ${lightness}%)`
+}
+
 export function SessionPage() {
   const [sessionId, setSessionId] = useState(0)
   const navigate = useNavigate()
+  const { isMuted } = useSound()
   const { categoryId, topicIndex: topicIndexParam } = useParams()
   const category = getCategory(categoryId)
   const topicBank = getTopicBank(categoryId)
@@ -39,11 +62,42 @@ export function SessionPage() {
     resume,
     restart,
   } = useTimestampCountdown(SESSION_DURATION_SECONDS)
+  const phase: SessionPhase =
+    sessionSecondsRemaining > SPEAKING_DURATION_SECONDS
+      ? 'prep'
+      : sessionSecondsRemaining > 0
+        ? 'speaking'
+        : 'complete'
+  const secondsRemaining =
+    phase === 'prep'
+      ? sessionSecondsRemaining - SPEAKING_DURATION_SECONDS
+      : sessionSecondsRemaining
+  const countdownStyle: CSSProperties | undefined =
+    phase === 'speaking'
+      ? {
+          color: getSpeakingCountdownColor(secondsRemaining),
+        }
+      : undefined
+
+  useLoopingSound({
+    enabled:
+      !isMuted &&
+      status === 'running' &&
+      phase !== 'complete' &&
+      secondsRemaining > 0 &&
+      secondsRemaining <= CLOCK_WARNING_SECONDS,
+    src: '/sounds/clock-ticking.ogg',
+    volume: 0.32,
+  })
 
   const completeSession = useCallback(
     (recording: VoiceRecording | null) => {
       if (!categoryId || topicIndex === null) {
         return
+      }
+
+      if (!isMuted) {
+        playAudioCue(FAAH_SOUND_SRC, 0.85)
       }
 
       navigate(
@@ -54,7 +108,7 @@ export function SessionPage() {
         },
       )
     },
-    [categoryId, navigate, topicIndex],
+    [categoryId, isMuted, navigate, topicIndex],
   )
 
   if (
@@ -67,16 +121,6 @@ export function SessionPage() {
   }
 
   const topic = topicBank.topics[topicIndex]
-  const phase: SessionPhase =
-    sessionSecondsRemaining > SPEAKING_DURATION_SECONDS
-      ? 'prep'
-      : sessionSecondsRemaining > 0
-        ? 'speaking'
-        : 'complete'
-  const secondsRemaining =
-    phase === 'prep'
-      ? sessionSecondsRemaining - SPEAKING_DURATION_SECONDS
-      : sessionSecondsRemaining
   const phaseLabel =
     phase === 'prep'
       ? 'Prep'
@@ -137,7 +181,8 @@ export function SessionPage() {
 
           <div className="flex min-w-0 flex-col items-end">
             <p
-              className="w-full text-right text-[clamp(72px,24vw,128px)] leading-[0.75] font-extrabold tracking-[-0.08em] tabular-nums md:w-auto md:text-[clamp(140px,38vw,300px)]"
+              className="w-full text-right text-[clamp(72px,24vw,128px)] leading-[0.75] font-extrabold tracking-[-0.08em] tabular-nums transition-colors duration-500 ease-linear motion-reduce:transition-none md:w-auto md:text-[clamp(140px,38vw,300px)]"
+              style={countdownStyle}
               aria-live="polite"
               aria-label={`${secondsRemaining} seconds remaining in ${phaseLabel.toLowerCase()}`}
             >
