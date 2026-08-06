@@ -174,7 +174,7 @@ export function SessionPage() {
           </div>
 
           <p
-            className="shrink-0 text-right text-[clamp(92px,28vw,150px)] leading-[0.75] font-extrabold tracking-[-0.08em] whitespace-nowrap tabular-nums transition-colors duration-500 ease-linear motion-reduce:transition-none md:text-[38vw] lg:text-[clamp(220px,32vw,430px)]"
+            className="shrink-0 text-right text-[clamp(96px,min(34vw,30dvh),200px)] leading-[0.75] font-extrabold tracking-[-0.08em] whitespace-nowrap tabular-nums transition-colors duration-500 ease-linear motion-reduce:transition-none md:text-[min(38vw,34dvh)] lg:text-[clamp(220px,min(32vw,46dvh),430px)]"
             style={countdownStyle}
             aria-live="polite"
             aria-label={`${secondsRemaining} seconds remaining in ${phaseLabel.toLowerCase()}`}
