@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowRight,
+  Download,
   Pause,
   Play,
   Volume2,
@@ -15,6 +16,7 @@ import { getCategory } from '../data/categories'
 import { getTopicBank } from '../data/topicBanks'
 import { useSound } from '../hooks/useSound'
 import type { VoiceRecording } from '../types/voiceRecording'
+import { toDownloadableWav } from '../utils/audioFile'
 
 type CompletionLocationState = {
   recording?: VoiceRecording | null
@@ -23,6 +25,7 @@ type CompletionLocationState = {
 type RecordingPlaybackProps = {
   recording: VoiceRecording | null
   isMuted: boolean
+  downloadName: string
 }
 
 const stats = [
@@ -48,12 +51,17 @@ function formatTime(seconds: number) {
   return `${Math.floor(wholeSeconds / 60)}:${String(wholeSeconds % 60).padStart(2, '0')}`
 }
 
-function RecordingPlayback({ recording, isMuted }: RecordingPlaybackProps) {
+function RecordingPlayback({
+  recording,
+  isMuted,
+  downloadName,
+}: RecordingPlaybackProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const [audioUrl, setAudioUrl] = useState<string | null>(null)
   const [isPlaying, setIsPlaying] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(recording?.durationSeconds ?? 0)
+  const [isPreparingDownload, setIsPreparingDownload] = useState(false)
 
   useEffect(() => {
     if (!recording) {
@@ -87,6 +95,37 @@ function RecordingPlayback({ recording, isMuted }: RecordingPlaybackProps) {
       }
     } else {
       audio.pause()
+    }
+  }
+
+  const downloadRecording = async () => {
+    if (!recording || isPreparingDownload) {
+      return
+    }
+
+    setIsPreparingDownload(true)
+    let downloadUrl: string | null = null
+
+    try {
+      const wavBlob = await toDownloadableWav(recording.blob)
+      downloadUrl = URL.createObjectURL(wavBlob)
+      const link = document.createElement('a')
+      link.href = downloadUrl
+      link.download = `${downloadName}.wav`
+      link.click()
+    } catch {
+      // Decoding can fail on exotic codecs; fall back to the raw recording.
+      downloadUrl = URL.createObjectURL(recording.blob)
+      const link = document.createElement('a')
+      link.href = downloadUrl
+      link.download = `${downloadName}.webm`
+      link.click()
+    } finally {
+      if (downloadUrl) {
+        const urlToRevoke = downloadUrl
+        window.setTimeout(() => URL.revokeObjectURL(urlToRevoke), 60_000)
+      }
+      setIsPreparingDownload(false)
     }
   }
 
@@ -136,6 +175,17 @@ function RecordingPlayback({ recording, isMuted }: RecordingPlaybackProps) {
       <span className="shrink-0 font-mono text-xs tabular-nums">
         {formatTime(currentTime)} / {formatTime(duration)}
       </span>
+
+      <button
+        className="flex size-8 shrink-0 cursor-pointer items-center justify-center border-2 border-yap-ink transition-colors hover:bg-yap-cyan focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-yap-purple disabled:cursor-progress disabled:opacity-60 motion-reduce:transition-none"
+        type="button"
+        disabled={isPreparingDownload}
+        aria-label="Download recording as WAV"
+        title="Download recording (.wav)"
+        onClick={() => void downloadRecording()}
+      >
+        <Download className="size-4" aria-hidden="true" />
+      </button>
 
       <audio
         ref={audioRef}
@@ -187,6 +237,13 @@ export function CompletionPage() {
 
   const nextTopicIndex = (topicIndex + 1) % topicBank.topics.length
   const sessionPath = `/flow/${category.id}/topics/${topicIndex}/session`
+  const topicSlug =
+    topicBank.topics[topicIndex]
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '')
+      .slice(0, 48) || 'topic'
+  const downloadName = `yap60-${category.id}-${topicSlug}`
 
   return (
     <ScreenFrame
@@ -264,7 +321,11 @@ export function CompletionPage() {
             <p className="mb-2 font-mono text-xs uppercase text-yap-purple">
               Your recording
             </p>
-            <RecordingPlayback recording={recording} isMuted={isMuted} />
+            <RecordingPlayback
+              recording={recording}
+              isMuted={isMuted}
+              downloadName={downloadName}
+            />
           </div>
 
           <div className="mt-5 border-t-2 border-yap-ink pt-5">

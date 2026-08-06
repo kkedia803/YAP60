@@ -127,14 +127,6 @@ export function SessionPage() {
       : phase === 'speaking'
         ? 'Speaking'
         : 'Complete'
-  const statusMessage =
-    phase === 'complete'
-      ? 'Done. Nice work.'
-      : status === 'paused'
-        ? `${phaseLabel} paused.`
-        : phase === 'speaking'
-          ? 'Keep talking. Fill the minute.'
-          : 'Think fast. Keep it simple.'
 
   const restartSession = () => {
     setSessionId((currentId) => currentId + 1)
@@ -165,34 +157,30 @@ export function SessionPage() {
           {phaseLabel} · {topicBank.eyebrow}
         </p>
         <h1
-          className="mt-[clamp(8px,1.8dvh,15px)] max-w-[960px] text-[clamp(30px,8.7vw,42px)] leading-[0.94] font-extrabold tracking-[-0.035em] md:mt-7 md:text-[clamp(34px,7vw,58px)] md:leading-[0.98]"
+          className="mt-[clamp(8px,1.8dvh,15px)] max-w-[1040px] text-[clamp(36px,10.5vw,54px)] leading-[0.94] font-extrabold tracking-[-0.035em] md:mt-7 md:text-[clamp(46px,8.6vw,76px)] md:leading-[0.98]"
           id="session-title"
         >
           {topic}
         </h1>
 
-        <div className="mt-[clamp(14px,3dvh,25px)] grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_minmax(0,0.72fr)] items-center gap-[clamp(12px,4vw,24px)] md:mt-9 md:grid-cols-[minmax(0,1fr)_auto] md:gap-12 lg:gap-16">
-          <VoiceRecorder
-            phase={phase}
-            countdownStatus={status}
-            sessionId={sessionId}
-            onRecordingComplete={completeSession}
-          />
-
-          <div className="flex min-w-0 flex-col items-end">
-            <p
-              className="w-full text-right text-[clamp(72px,24vw,128px)] leading-[0.75] font-extrabold tracking-[-0.08em] tabular-nums transition-colors duration-500 ease-linear motion-reduce:transition-none md:w-auto md:text-[clamp(140px,38vw,300px)]"
-              style={countdownStyle}
-              aria-live="polite"
-              aria-label={`${secondsRemaining} seconds remaining in ${phaseLabel.toLowerCase()}`}
-            >
-              {String(secondsRemaining).padStart(2, '0')}
-            </p>
-
-            <p className="mt-3 text-right text-sm leading-[18px] font-bold md:mt-8 md:text-xl md:leading-normal" aria-live="polite">
-              {statusMessage}
-            </p>
+        <div className="mt-[clamp(14px,3dvh,25px)] grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_auto] items-center gap-[clamp(12px,4vw,24px)] md:mt-9 md:gap-12 lg:gap-16">
+          <div className="flex min-w-0 flex-col justify-center md:max-w-[300px] lg:max-w-none">
+            <VoiceRecorder
+              phase={phase}
+              countdownStatus={status}
+              sessionId={sessionId}
+              onRecordingComplete={completeSession}
+            />
           </div>
+
+          <p
+            className="shrink-0 text-right text-[clamp(92px,28vw,150px)] leading-[0.75] font-extrabold tracking-[-0.08em] whitespace-nowrap tabular-nums transition-colors duration-500 ease-linear motion-reduce:transition-none md:text-[38vw] lg:text-[clamp(180px,26vw,320px)]"
+            style={countdownStyle}
+            aria-live="polite"
+            aria-label={`${secondsRemaining} seconds remaining in ${phaseLabel.toLowerCase()}`}
+          >
+            {String(secondsRemaining).padStart(2, '0')}
+          </p>
         </div>
 
         <div className="mt-[clamp(10px,2dvh,16px)] flex shrink-0 gap-3 md:mt-10 md:flex-wrap">

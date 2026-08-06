@@ -381,63 +381,14 @@ export function VoiceRecorder({
     recorderStatus === 'denied' ||
     recorderStatus === 'error' ||
     recorderStatus === 'idle'
-  const recorderLabel =
-    recorderStatus === 'requesting'
-      ? 'Requesting microphone…'
-      : recorderStatus === 'recording'
-        ? 'Recording your voice'
-        : recorderStatus === 'paused'
-          ? 'Recording paused'
-          : recorderStatus === 'complete'
-            ? 'Recording complete'
-            : recorderStatus === 'ready'
-              ? phase === 'prep'
-                ? 'Microphone ready'
-                : 'Starting recording…'
-              : recorderStatus === 'denied'
-                ? 'Microphone blocked'
-                : recorderStatus === 'unsupported'
-                  ? 'Recording unavailable'
-                  : recorderStatus === 'error'
-                    ? 'Microphone unavailable'
-                    : 'Preparing microphone…'
 
   return (
     <section
       className="w-full min-w-0"
       aria-label="Voice recording"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 md:gap-4">
-        <p className="flex items-center gap-2 font-mono text-xs leading-4 font-bold uppercase sm:text-base md:gap-3">
-          <span
-            className={`size-3 shrink-0 rounded-full md:size-4 ${
-              isActivelyRecording
-                ? 'animate-pulse bg-red-500 motion-reduce:animate-none'
-                : 'bg-yap-ink'
-            }`}
-            aria-hidden="true"
-          />
-          {recorderLabel}
-        </p>
-
-        {canRetry && phase !== 'complete' && (
-          <button
-            className="flex h-9 cursor-pointer items-center gap-2 border-2 border-yap-ink bg-yap-cream px-2 text-xs font-bold transition-colors hover:bg-yap-cyan focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-yap-purple motion-reduce:transition-none md:h-11 md:px-4 md:text-base"
-            type="button"
-            onClick={() => void prepareMicrophone()}
-          >
-            {recorderStatus === 'denied' ? (
-              <MicOff className="size-4" aria-hidden="true" />
-            ) : (
-              <Mic className="size-4" aria-hidden="true" />
-            )}
-            Enable microphone
-          </button>
-        )}
-      </div>
-
       <div
-        className="mt-3 flex h-[clamp(64px,12dvh,96px)] items-center justify-center gap-1 overflow-hidden px-1 md:mt-5 md:h-32 md:gap-2"
+        className="flex h-[clamp(64px,12dvh,96px)] items-center justify-center gap-1 overflow-hidden px-1 md:h-32 md:gap-2"
         aria-hidden="true"
       >
         {levels.map((level, index) => (
@@ -452,16 +403,27 @@ export function VoiceRecorder({
         ))}
       </div>
 
-      <div className="mt-2 md:mt-4">
-        <p className="text-xs leading-4 font-medium md:text-base md:leading-normal">
-          {errorMessage ??
-            (phase === 'prep'
-              ? 'Your recording starts automatically when the speaking minute begins.'
-              : phase === 'speaking'
-                ? 'Speak naturally and keep going until the timer ends.'
-                : 'Your recording stays on this device and is not uploaded.')}
-        </p>
-      </div>
+      {errorMessage && phase !== 'complete' && (
+        <div className="mt-3 flex flex-wrap items-center gap-2 md:mt-4 md:gap-4">
+          <p className="text-xs leading-4 font-medium md:text-base md:leading-normal">
+            {errorMessage}
+          </p>
+          {canRetry && (
+            <button
+              className="flex h-9 cursor-pointer items-center gap-2 border-2 border-yap-ink bg-yap-cream px-2 text-xs font-bold transition-colors hover:bg-yap-cyan focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-yap-purple motion-reduce:transition-none md:h-11 md:px-4 md:text-base"
+              type="button"
+              onClick={() => void prepareMicrophone()}
+            >
+              {recorderStatus === 'denied' ? (
+                <MicOff className="size-4" aria-hidden="true" />
+              ) : (
+                <Mic className="size-4" aria-hidden="true" />
+              )}
+              Enable microphone
+            </button>
+          )}
+        </div>
+      )}
     </section>
   )
 }
