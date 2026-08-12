@@ -1,19 +1,31 @@
 import { Shuffle } from 'lucide-react'
+import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { ScreenFrame } from '../components/layout/ScreenFrame'
+import { RandomTopicRoulette } from '../components/topic/RandomTopicRoulette'
 import { BackButton } from '../components/ui/BackButton'
 import { CategoryCard } from '../components/ui/CategoryCard'
 import { SoundToggle } from '../components/ui/SoundToggle'
 import { Wordmark } from '../components/ui/Wordmark'
 import { categories } from '../data/categories'
-import { getRandomTopicSelection } from '../data/topicBanks'
+import {
+  getRandomTopicSelection,
+  type TopicSelection,
+} from '../data/topicBanks'
 
 export function FlowHomePage() {
   const navigate = useNavigate()
+  const [spinSelection, setSpinSelection] = useState<TopicSelection | null>(null)
 
   const chooseRandomTopic = () => {
-    const { categoryId, topicIndex } = getRandomTopicSelection()
+    if (spinSelection) {
+      return
+    }
 
+    setSpinSelection(getRandomTopicSelection())
+  }
+
+  const revealSelection = ({ categoryId, topicIndex }: TopicSelection) => {
     navigate(`/flow/${categoryId}/topics/${topicIndex}/reveal`)
   }
 
@@ -33,8 +45,8 @@ export function FlowHomePage() {
         <SoundToggle compactOnMobile />
       </header>
 
-      <section className="mt-[clamp(36px,7.58dvh,64px)] flex min-h-0 flex-1 flex-col px-[21px] pb-[clamp(24px,11.26dvh,95px)] lg:mt-[53px] lg:px-0 lg:pb-[61px]">
-        <div className="lg:px-[46px]">
+      <section className="mt-[clamp(36px,7.58dvh,64px)] flex min-h-0 flex-1 flex-col px-[21px] pb-[clamp(24px,11.26dvh,95px)] lg:mt-[40px] lg:flex-row lg:items-start lg:gap-[48px] lg:px-[46px] lg:pr-[55px] lg:pb-[48px]">
+        <div className="lg:flex lg:w-[42%] lg:max-w-[560px] lg:shrink-0 lg:flex-col">
           <p className="font-mono text-xs leading-[17px] font-normal uppercase lg:hidden">
             No overthinking.
           </p>
@@ -57,13 +69,24 @@ export function FlowHomePage() {
           <p className="mt-[45px] max-w-[330px] text-lg leading-[26px] lg:hidden">
             We’ll give you a topic and 15 seconds to get ready.
           </p>
-          <p className="hidden max-w-[560px] text-[19px] leading-[1.35] lg:mt-[84px] lg:block lg:text-[20px] lg:leading-7">
+          <p className="hidden max-w-[560px] text-[19px] leading-[1.35] lg:mt-[clamp(24px,5dvh,60px)] lg:block lg:text-[20px] lg:leading-7">
             Pick a lane. We’ll give you a prompt and 15 seconds to get ready.
           </p>
+
+          <div className="hidden lg:mt-[clamp(24px,5dvh,52px)] lg:block">
+            <button
+              className="flex h-[54px] w-full max-w-[320px] cursor-pointer items-center justify-between rounded-[2px] border-2 border-yap-ink bg-yap-ink px-5 text-left text-[17px] leading-none font-bold text-yap-cream transition-colors hover:bg-yap-purple focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-yap-purple motion-reduce:transition-none"
+              type="button"
+              onClick={chooseRandomTopic}
+            >
+              <span>Choose random</span>
+              <Shuffle className="size-5 shrink-0" strokeWidth={1.8} aria-hidden="true" />
+            </button>
+          </div>
         </div>
 
-        <div className="mt-auto flex flex-col gap-[clamp(12px,2.6dvh,22px)] lg:px-[46px] lg:pr-[55px]">
-          <div className="flex justify-stretch lg:justify-end">
+        <div className="mt-auto flex flex-col gap-[clamp(12px,2.6dvh,22px)] lg:mt-0 lg:min-w-0 lg:flex-1">
+          <div className="flex justify-stretch lg:hidden">
             <button
               className="flex h-12 w-full cursor-pointer items-center justify-between rounded-[2px] border-2 border-yap-ink bg-yap-ink px-4 text-left text-base leading-none font-bold text-yap-cream transition-colors hover:bg-yap-purple focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-yap-purple motion-reduce:transition-none sm:max-w-[320px] lg:h-[54px] lg:px-5 lg:text-[17px]"
               type="button"
@@ -74,13 +97,20 @@ export function FlowHomePage() {
             </button>
           </div>
 
-          <div className="grid grid-cols-1 gap-[clamp(10px,2.13dvh,18px)] sm:grid-cols-2 sm:gap-5 lg:grid-cols-4 lg:gap-[22px]">
+          <div className="grid grid-cols-1 gap-[clamp(10px,2.13dvh,18px)] sm:grid-cols-2 sm:gap-5 sm:[&>*:last-child:nth-child(odd)]:col-span-2 lg:grid-cols-2 lg:gap-[18px]">
             {categories.map((category) => (
               <CategoryCard key={category.id} category={category} />
             ))}
           </div>
         </div>
       </section>
+
+      {spinSelection ? (
+        <RandomTopicRoulette
+          finalSelection={spinSelection}
+          onComplete={revealSelection}
+        />
+      ) : null}
     </ScreenFrame>
   )
 }

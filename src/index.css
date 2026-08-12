@@ -8,8 +8,33 @@
   --color-yap-purple: #8b5cf6;
   --color-yap-lavender: #d1bdff;
   --color-yap-pink: #ffb8d1;
+  --color-yap-marigold: #ffc247;
+  --color-yap-coral: #ff8f6b;
+  --color-yap-mint: #9ff2b4;
   --font-sans: "Inter Variable", Inter, Arial, sans-serif;
   --font-mono: "Roboto Mono Variable", "Roboto Mono", monospace;
+}
+
+@keyframes roulette-land {
+  0% {
+    transform: scale(0.97);
+  }
+  55% {
+    transform: scale(1.045);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes roulette-land {
+    from,
+    to {
+      transform: none;
+    }
+  }
+
 }
 
 @media (min-width: 1200px) and (max-height: 1023px) {

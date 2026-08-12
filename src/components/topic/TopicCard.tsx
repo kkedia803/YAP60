@@ -30,8 +30,8 @@ export function TopicCard({
 
       <article
         className={cn(
-          'col-start-1 row-start-1 flex h-full w-full flex-col rounded-[2px] border-2 border-yap-ink bg-yap-cream p-[16px_16px_14px] transition-transform duration-150 ease-out hover:-translate-x-[7px] hover:-translate-y-[7px] focus-within:-translate-x-[7px] focus-within:-translate-y-[7px] active:translate-x-0 active:translate-y-0 motion-reduce:transition-none sm:p-[18px_19px_16px]',
-          index % 2 === 1 && accentColorClass,
+          'col-start-1 row-start-1 flex h-full w-full flex-col rounded-[2px] border-2 border-yap-ink p-[16px_16px_14px] transition-transform duration-150 ease-out hover:-translate-x-[7px] hover:-translate-y-[7px] focus-within:-translate-x-[7px] focus-within:-translate-y-[7px] active:translate-x-0 active:translate-y-0 motion-reduce:transition-none sm:p-[18px_19px_16px]',
+          index % 2 === 1 ? accentColorClass : 'bg-yap-cream',
           isSelected && '-translate-x-[7px] -translate-y-[7px]',
         )}
         aria-label={`Prompt ${promptNumber}${isSelected ? ', selected' : ''}`}

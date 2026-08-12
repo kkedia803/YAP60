@@ -8,32 +8,39 @@ export type Category = {
 
 export const categories: Category[] = [
   {
-    id: 'everyday-life',
-    number: '01',
-    label: 'Everyday Life',
-    colorClass: 'bg-yap-cyan',
-    colorHex: '#74e8e2',
-  },
-  {
     id: 'work-ambition',
-    number: '02',
+    number: '01',
     label: 'Work & Ambition',
     colorClass: 'bg-yap-lime',
     colorHex: '#d8ff55',
   },
   {
-    id: 'internet-social-life',
-    number: '03',
-    label: 'Internet & Social Life',
-    colorClass: 'bg-yap-lavender',
-    colorHex: '#d1bdff',
-  },
-  {
     id: 'weird-imaginative',
-    number: '04',
+    number: '02',
     label: 'Weird & Imaginative',
     colorClass: 'bg-yap-pink',
     colorHex: '#ffb8d1',
+  },
+  {
+    id: 'taarak-mehta',
+    number: '03',
+    label: 'Taarak Mehta',
+    colorClass: 'bg-yap-marigold',
+    colorHex: '#ffc247',
+  },
+  {
+    id: 'marvel-pop-culture',
+    number: '04',
+    label: 'Marvel & Pop-Culture',
+    colorClass: 'bg-yap-coral',
+    colorHex: '#ff8f6b',
+  },
+  {
+    id: 'desi-parents-metaverse',
+    number: '05',
+    label: 'Desi Parents Ka Metaverse',
+    colorClass: 'bg-yap-mint',
+    colorHex: '#9ff2b4',
   },
 ]
 
