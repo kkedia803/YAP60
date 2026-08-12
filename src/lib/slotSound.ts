@@ -25,6 +25,13 @@ function getAudioContext() {
   return audioContext
 }
 
+// Call this from the click that starts a spin: the first tick fires a few
+// hundred ms later, by which point the browser may no longer treat the page as
+// user-activated and would leave the context suspended.
+export function primeSlotAudio() {
+  getAudioContext()
+}
+
 // A short filtered blip — the mechanical "tick" of a reel passing a detent.
 export function playReelTick(intensity = 1) {
   const context = getAudioContext()

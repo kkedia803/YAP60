@@ -11,6 +11,7 @@ import { playReelLanding, playReelTick } from '../../lib/slotSound'
 const REEL_ITEMS = 26
 const SPIN_DURATION_MS = 3500
 const LANDED_HOLD_MS = 900
+const FALLBACK_BACKGROUND = '#fff9ee'
 
 type RandomTopicRouletteProps = {
   finalSelection: TopicSelection
@@ -52,10 +53,10 @@ export function RandomTopicRoulette({
   const { isMuted } = useSound()
   const reel = useMemo(() => buildReel(finalSelection), [finalSelection])
 
+  const overlayRef = useRef<HTMLDivElement>(null)
   const viewportRef = useRef<HTMLDivElement>(null)
   const stripRef = useRef<HTMLDivElement>(null)
   const [itemHeight, setItemHeight] = useState(0)
-  const [activeIndex, setActiveIndex] = useState(0)
   const [hasLanded, setHasLanded] = useState(false)
 
   const onCompleteRef = useRef(onComplete)
@@ -70,7 +71,11 @@ export function RandomTopicRoulette({
       return
     }
 
-    const measure = () => setItemHeight(viewport.clientHeight)
+    // Fractional height, not clientHeight: under Windows display scaling
+    // (125%/150%) the rounded integer drifts from the real layout box and the
+    // reel stops slightly off-centre.
+    const measure = () =>
+      setItemHeight(viewport.getBoundingClientRect().height)
     measure()
 
     const observer = new ResizeObserver(measure)
@@ -80,13 +85,11 @@ export function RandomTopicRoulette({
   }, [])
 
   useEffect(() => {
-    if (!itemHeight) {
-      return
-    }
-
     const strip = stripRef.current
+    const viewport = viewportRef.current
+    const overlay = overlayRef.current
 
-    if (!strip) {
+    if (!itemHeight || !strip || !viewport || !overlay) {
       return
     }
 
@@ -95,10 +98,14 @@ export function RandomTopicRoulette({
     ).matches
 
     const lastIndex = reel.length - 1
+    const backgrounds = reel.map(
+      (selection) =>
+        getCategory(selection.categoryId)?.colorHex ?? FALLBACK_BACKGROUND,
+    )
 
     if (prefersReducedMotion) {
       strip.style.transform = `translate3d(0, ${-lastIndex * itemHeight}px, 0)`
-      setActiveIndex(lastIndex)
+      overlay.style.backgroundColor = backgrounds[lastIndex]
       setHasLanded(true)
 
       const timeoutId = window.setTimeout(() => {
@@ -112,8 +119,12 @@ export function RandomTopicRoulette({
     let startTime: number | null = null
     let frameId = 0
     let holdTimeoutId = 0
-    let lastTickedIndex = 0
+    let currentIndex = 0
     let lastOffset = 0
+    let lastBlur = -1
+    let previousTimestamp: number | null = null
+    let slowFrames = 0
+    let blurEnabled = true
 
     const frame = (timestamp: number) => {
       startTime ??= timestamp
@@ -121,20 +132,40 @@ export function RandomTopicRoulette({
       const progress = Math.min((timestamp - startTime) / SPIN_DURATION_MS, 1)
       const offset = totalDistance * easeOutQuint(progress)
 
-      // Motion blur scales with the reel's instantaneous speed, so the strip
-      // smears while it is flying and sharpens as it settles.
-      const speed = Math.abs(offset - lastOffset)
-      lastOffset = offset
-
       strip.style.transform = `translate3d(0, ${-offset}px, 0)`
-      strip.style.filter =
-        speed > 6 ? `blur(${Math.min(speed / 14, 4).toFixed(2)}px)` : 'none'
+
+      // Motion blur is the most expensive thing here, and its cost scales with
+      // the blurred layer's area. It goes on the clipped viewport (one screenful)
+      // rather than the strip (26 screenfuls tall), is quantised to whole pixels
+      // so the compositor is not handed a new filter value every frame, and
+      // switches off entirely if the machine cannot keep up.
+      if (blurEnabled) {
+        if (previousTimestamp !== null && timestamp - previousTimestamp > 32) {
+          slowFrames += 1
+
+          if (slowFrames >= 6) {
+            blurEnabled = false
+            viewport.style.filter = ''
+          }
+        }
+
+        const speed = Math.abs(offset - lastOffset)
+        const blur = Math.min(Math.round(speed / 18), 3)
+
+        if (blurEnabled && blur !== lastBlur) {
+          lastBlur = blur
+          viewport.style.filter = blur > 0 ? `blur(${blur}px)` : ''
+        }
+      }
+
+      previousTimestamp = timestamp
+      lastOffset = offset
 
       const index = Math.min(Math.round(offset / itemHeight), lastIndex)
 
-      if (index !== lastTickedIndex) {
-        lastTickedIndex = index
-        setActiveIndex(index)
+      if (index !== currentIndex) {
+        currentIndex = index
+        overlay.style.backgroundColor = backgrounds[index]
 
         if (!isMutedRef.current && progress < 1) {
           playReelTick(1 - progress * 0.55)
@@ -146,8 +177,8 @@ export function RandomTopicRoulette({
         return
       }
 
-      strip.style.filter = 'none'
-      setActiveIndex(lastIndex)
+      viewport.style.filter = ''
+      overlay.style.backgroundColor = backgrounds[lastIndex]
       setHasLanded(true)
 
       if (!isMutedRef.current) {
@@ -167,15 +198,18 @@ export function RandomTopicRoulette({
     }
   }, [finalSelection, itemHeight, reel])
 
-  const activeCategory = getCategory(reel[activeIndex]?.categoryId)
   const landedTopic = getTopicBank(finalSelection.categoryId)?.topics[
     finalSelection.topicIndex
   ]
 
   return (
     <div
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 transition-colors duration-200 motion-reduce:transition-none"
-      style={{ backgroundColor: activeCategory?.colorHex ?? '#fff9ee' }}
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center px-6"
+      ref={overlayRef}
+      style={{
+        backgroundColor:
+          getCategory(reel[0]?.categoryId)?.colorHex ?? FALLBACK_BACKGROUND,
+      }}
       role="status"
       aria-live="polite"
       aria-label={
@@ -198,14 +232,15 @@ export function RandomTopicRoulette({
         >
           {reel.map((selection, index) => {
             const topicBank = getTopicBank(selection.categoryId)
+            const isLandedItem = hasLanded && index === reel.length - 1
 
             return (
               <div
-                className="flex flex-col items-center justify-center px-2 text-center transition-opacity duration-200"
+                className="flex flex-col items-center justify-center px-2 text-center"
                 key={`${selection.categoryId}-${selection.topicIndex}-${index}`}
                 style={{
                   height: itemHeight || undefined,
-                  opacity: index === activeIndex ? 1 : 0.55,
+                  opacity: hasLanded && !isLandedItem ? 0.5 : 1,
                 }}
               >
                 <p className="font-mono text-[11px] leading-none uppercase opacity-70 sm:text-xs">
@@ -214,10 +249,9 @@ export function RandomTopicRoulette({
                 <p
                   className="mt-3 text-[clamp(24px,5.6vw,50px)] leading-[0.95] font-extrabold tracking-[-0.04em]"
                   style={{
-                    animation:
-                      hasLanded && index === activeIndex
-                        ? 'roulette-land 420ms cubic-bezier(0.18, 1.3, 0.4, 1) both'
-                        : undefined,
+                    animation: isLandedItem
+                      ? 'roulette-land 420ms cubic-bezier(0.18, 1.3, 0.4, 1) both'
+                      : undefined,
                   }}
                 >
                   {topicBank?.topics[selection.topicIndex]}
@@ -227,7 +261,6 @@ export function RandomTopicRoulette({
           })}
         </div>
       </div>
-
     </div>
   )
 }

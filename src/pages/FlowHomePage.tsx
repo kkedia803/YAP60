@@ -12,6 +12,7 @@ import {
   getRandomTopicSelection,
   type TopicSelection,
 } from '../data/topicBanks'
+import { primeSlotAudio } from '../lib/slotSound'
 
 export function FlowHomePage() {
   const navigate = useNavigate()
@@ -22,6 +23,7 @@ export function FlowHomePage() {
       return
     }
 
+    primeSlotAudio()
     setSpinSelection(getRandomTopicSelection())
   }
 
