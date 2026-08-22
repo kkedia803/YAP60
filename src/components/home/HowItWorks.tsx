@@ -1,4 +1,4 @@
-import { MessageCircleMore } from 'lucide-react'
+import { MessageCircleMore, Mic } from 'lucide-react'
 import { TimerDigits } from './TimerDigits'
 
 const steps = [
@@ -17,12 +17,12 @@ const steps = [
     number: '02',
     label: (
       <>
-        Think for
+        Hit begin
         <br />
-        15 seconds
+        and go
       </>
     ),
-    visual: <TimerDigits value={15} compact accent />,
+    visual: <Mic className="size-[70px]" strokeWidth={1.7} aria-hidden="true" />,
   },
   {
     number: '03',

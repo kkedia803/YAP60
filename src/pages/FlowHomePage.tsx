@@ -69,10 +69,10 @@ export function FlowHomePage() {
           </h1>
 
           <p className="mt-[45px] max-w-[330px] text-lg leading-[26px] lg:hidden">
-            We’ll give you a topic and 15 seconds to get ready.
+            We’ll give you a topic. Hit begin when you’re ready.
           </p>
           <p className="hidden max-w-[560px] text-[19px] leading-[1.35] lg:mt-[clamp(24px,5dvh,60px)] lg:block lg:text-[20px] lg:leading-7">
-            Pick a lane. We’ll give you a prompt and 15 seconds to get ready.
+            Pick a lane. We’ll give you a prompt, you take it from there.
           </p>
 
           <div className="hidden lg:mt-[clamp(24px,5dvh,52px)] lg:block">

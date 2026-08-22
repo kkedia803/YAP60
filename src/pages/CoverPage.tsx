@@ -62,7 +62,7 @@ export function CoverPage() {
           </h1>
 
           <p className="home-description mt-7 max-w-[600px] text-[19px] leading-[1.45] md:text-[22px] xl:mt-[24px] xl:text-[23px] xl:leading-[1.48]">
-            Get a topic, take 15 seconds to think and speak for one full minute.
+            Get a topic, hit begin and speak for one full minute.
             No account, no scoring and no pressure.
           </p>
 

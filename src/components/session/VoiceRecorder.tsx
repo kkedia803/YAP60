@@ -13,7 +13,7 @@ const IDLE_LEVELS = Array.from(
   (_, index) => 0.12 + (index % 5) * 0.025,
 )
 
-type SessionPhase = 'prep' | 'speaking' | 'complete'
+type SessionPhase = 'speaking' | 'complete'
 type CountdownStatus = 'running' | 'paused' | 'complete'
 type RecorderStatus =
   | 'idle'

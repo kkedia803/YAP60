@@ -12,10 +12,7 @@ import { useSound } from '../hooks/useSound'
 import { useTimestampCountdown } from '../hooks/useTimestampCountdown'
 import type { VoiceRecording } from '../types/voiceRecording'
 
-const PREP_DURATION_SECONDS = 15
 const SPEAKING_DURATION_SECONDS = 60
-const SESSION_DURATION_SECONDS =
-  PREP_DURATION_SECONDS + SPEAKING_DURATION_SECONDS
 const CLOCK_WARNING_SECONDS = 5
 const FAAH_SOUND_SRC = '/sounds/fahhh_KcgAXfs.mp3'
 const COUNTDOWN_START_HUE = 142
@@ -23,7 +20,7 @@ const COUNTDOWN_END_HUE = 2
 const COUNTDOWN_START_LIGHTNESS = 23
 const COUNTDOWN_END_LIGHTNESS = 42
 
-type SessionPhase = 'prep' | 'speaking' | 'complete'
+type SessionPhase = 'speaking' | 'complete'
 
 function parseTopicIndex(value: string | undefined) {
   if (!value || !/^\d+$/.test(value)) {
@@ -56,22 +53,13 @@ export function SessionPage() {
   const topicBank = getTopicBank(categoryId)
   const topicIndex = parseTopicIndex(topicIndexParam)
   const {
-    secondsRemaining: sessionSecondsRemaining,
+    secondsRemaining,
     status,
     pause,
     resume,
     restart,
-  } = useTimestampCountdown(SESSION_DURATION_SECONDS)
-  const phase: SessionPhase =
-    sessionSecondsRemaining > SPEAKING_DURATION_SECONDS
-      ? 'prep'
-      : sessionSecondsRemaining > 0
-        ? 'speaking'
-        : 'complete'
-  const secondsRemaining =
-    phase === 'prep'
-      ? sessionSecondsRemaining - SPEAKING_DURATION_SECONDS
-      : sessionSecondsRemaining
+  } = useTimestampCountdown(SPEAKING_DURATION_SECONDS)
+  const phase: SessionPhase = secondsRemaining > 0 ? 'speaking' : 'complete'
   const countdownStyle: CSSProperties | undefined =
     phase === 'speaking'
       ? {
@@ -121,12 +109,7 @@ export function SessionPage() {
   }
 
   const topic = topicBank.topics[topicIndex]
-  const phaseLabel =
-    phase === 'prep'
-      ? 'Prep'
-      : phase === 'speaking'
-        ? 'Speaking'
-        : 'Complete'
+  const phaseLabel = phase === 'speaking' ? 'Speaking' : 'Complete'
 
   const restartSession = () => {
     setSessionId((currentId) => currentId + 1)
